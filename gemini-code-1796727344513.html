@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngaji.Id — Platform Pembelajaran Agama Islam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <span class="brand-icon">☪</span>
+        <span class="brand-text">Ngaji<span>.Id</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#materi">Materi</a>
+        <a href="#kuis">Kuis</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" title="Ganti Tema" aria-label="Ganti Tema">🌙</button>
+        <button id="menuToggle" class="btn-icon mobile-only" aria-label="Buka Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Belajar Islam Mudah & Terarah</span>
+        <h1>Perdalam Ilmu Agama Kapan Saja di <span>Ngaji.Id</span></h1>
+        <p>
+          Pelajari dasar-dasar akidah, tata cara ibadah, hukum tajwid, hingga doa sehari-hari secara sistematis, ringkas, dan mudah dipahami.
+        </p>
+        <div class="hero-cta">
+          <a href="#materi" class="btn btn-primary">Mulai Belajar</a>
+          <a href="#kuis" class="btn btn-outline">Uji Pemahaman</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="arabic-quote">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</p>
+        <p class="translit">"Thalabul 'ilmi fariidhatun 'alaa kulli muslim"</p>
+        <p class="meaning">
+          "Menuntut ilmu itu wajib atas setiap Muslim." <br />
+          <small>(HR. Ibnu Majah)</small>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materi Section -->
+  <section id="materi" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Materi Pembelajaran</h2>
+        <p>Pilih kategori atau cari topik pembelajaran yang ingin Anda pelajari hari ini.</p>
+      </div>
+
+      <!-- Filter & Search -->
+      <div class="controls">
+        <div class="categories" id="categoryButtons">
+          <button class="cat-btn active" data-category="semua">Semua</button>
+          <button class="cat-btn" data-category="akidah">Akidah</button>
+          <button class="cat-btn" data-category="ibadah">Ibadah</button>
+          <button class="cat-btn" data-category="alquran">Al-Qur'an & Tajwid</button>
+          <button class="cat-btn" data-category="doa">Doa Harian</button>
+        </div>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Cari materi (contoh: wudhu, tajwid, iman)..."
+        />
+      </div>
+
+      <!-- Grid Kartu Materi -->
+      <div class="materi-grid" id="materiContainer"></div>
+    </div>
+  </section>
+
+  <!-- Kuis Section -->
+  <section id="kuis" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kuis Pemahaman Dasar</h2>
+        <p>Jawab pertanyaan singkat berikut untuk menguji wawasan keislaman Anda.</p>
+      </div>
+
+      <div class="quiz-box" id="quizBox">
+        <div class="quiz-progress">
+          <span id="quizCounter">Pertanyaan 1 dari 5</span>
+          <span id="quizScore">Skor: 0</span>
+        </div>
+        <h3 id="quizQuestion">Memuat pertanyaan...</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <p id="quizFeedback" class="feedback"></p>
+          <button id="nextQuizBtn" class="btn btn-primary" style="display: none;">Selanjutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Section -->
+  <section id="tentang" class="section">
+    <div class="container about-box">
+      <h2>Tentang Ngaji.Id</h2>
+      <p>
+        <strong>Ngaji.Id</strong> adalah portal pembelajaran agama Islam berbasis web yang dirancang ringan, bebas gangguan, dan mudah diakses oleh pelajar, mahasiswa, maupun masyarakat umum yang ingin mengulang kembali dasar-dasar ilmu syar'i.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ngaji.Id — Media Pembelajaran Agama Islam.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Materi -->
+  <div class="modal-backdrop" id="materiModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Tutup">&times;</button>
+      <span class="modal-tag" id="modalCategory">Kategori</span>
+      <h2 id="modalTitle">Judul Materi</h2>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
